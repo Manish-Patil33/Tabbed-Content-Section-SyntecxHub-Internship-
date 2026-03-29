@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Tabs Component</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a; /* Slate 900 */
+            --card-bg: #1e293b; /* Slate 800 */
+            --text-main: #f8fafc; /* Slate 50 */
+            --text-muted: #94a3b8; /* Slate 400 */
+            --accent-color: #3b82f6; /* Blue 500 */
+            --accent-glow: rgba(59, 130, 246, 0.5);
+            --border-color: #334155; /* Slate 700 */
+            --transition-speed: 0.4s;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .tabs-container {
+            width: 100%;
+            max-width: 600px;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Tabs Header */
+        .tabs-header {
+            display: flex;
+            background-color: rgba(15, 23, 42, 0.5);
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 16px 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: color var(--transition-speed) ease;
+            position: relative;
+            z-index: 1;
+            outline: none;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        /* Active Tab Indicator (The Slider) */
+        .active-indicator {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            height: 3px;
+            background-color: var(--accent-color);
+            border-radius: 3px 3px 0 0;
+            transition: transform var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1), 
+                        width var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 -2px 10px var(--accent-glow);
+            z-index: 2;
+        }
+
+        /* Tabs Content Area */
+        .tabs-content-wrapper {
+            position: relative;
+            padding: 30px;
+            /* Using a min-height to prevent layout jumps when switching tabs */
+            min-height: 220px; 
+        }
+
+        .tab-pane {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: 30px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity var(--transition-speed) ease, 
+                        transform var(--transition-speed) ease,
+                        visibility var(--transition-speed);
+        }
+
+        .tab-pane.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            /* Reset position relative to take up space dynamically if needed, 
+               though we enforce a min-height on parent */
+            z-index: 1;
+        }
+
+        /* Content Styling */
+        .tab-pane h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            letter-spacing: -0.025em;
+        }
+
+        .tab-pane p {
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        /* Fun dynamic element */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background-color: rgba(59, 130, 246, 0.1);
+            color: var(--accent-color);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="tabs-container">
+        <div class="tabs-header" id="tabsHeader">
+            <button class="tab-btn active" data-target="overview">Overview</button>
+            <button class="tab-btn" data-target="info">Info</button>
+            <button class="tab-btn" data-target="contact">Contact</button>
+            <div class="active-indicator" id="activeIndicator"></div>
+        </div>
+
+        <div class="tabs-content-wrapper">
+            <div class="tab-pane active" id="overview">
+                <span class="badge">Welcome</span>
+                <h2>Project Overview</h2>
+                <p>This is a modern, dynamic tab component built with vanilla HTML, CSS, and JavaScript. It features smooth transitions and a sleek dark mode design.</p>
+                <p>Click on the tabs above to see the content organically shift with smooth fade and slide animations. Notice the glowing active indicator that dynamically resizes and slides.</p>
+            </div>
+            
+            <div class="tab-pane" id="info">
+                <span class="badge">Details</span>
+                <h2>Technical Info</h2>
+                <p>The design utilizes CSS custom properties (variables) for easy theming. The layout is powered by flexbox, and animations rely on native CSS transitions for maximum performance.</p>
+                <p>JavaScript handles the click events, toggles the active classes, and dynamically calculates the position and width of the active tab indicator.</p>
+            </div>
+            
+            <div class="tab-pane" id="contact">
+                <span class="badge">Connect</span>
+                <h2>Get In Touch</h2>
+                <p>Have questions or want to collaborate? Feel free to reach out. We are always looking for exciting projects to work on down the line.</p>
+                <div style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px solid var(--border-color);">
+                    <strong style="color: var(--text-main);">Email:</strong> hello@example.com<br>
+                    <strong style="color: var(--text-main);">Phone:</strong> +1 (555) 123-4567
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            const activeIndicator = document.getElementById('activeIndicator');
+            const tabsHeader = document.getElementById('tabsHeader');
+
+            // Function to update the slider position and width
+            function updateIndicator(activeBtn) {
+                // Calculate position relative to the header container
+                const headerRect = tabsHeader.getBoundingClientRect();
+                const btnRect = activeBtn.getBoundingClientRect();
+                
+                const leftPos = btnRect.left - headerRect.left;
+                const width = btnRect.width;
+
+                activeIndicator.style.transform = `translateX(${leftPos}px)`;
+                activeIndicator.style.width = `${width}px`;
+            }
+
+            // Initialize position
+            const initialActiveBtn = document.querySelector('.tab-btn.active');
+            if (initialActiveBtn) {
+                // Need a tiny delay for CSS font rendering to complete to get exact width
+                setTimeout(() => updateIndicator(initialActiveBtn), 50);
+            }
+
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                const currentActiveBtn = document.querySelector('.tab-btn.active');
+                if (currentActiveBtn) updateIndicator(currentActiveBtn);
+            });
+
+            // Handle tab clicks
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Ignore if already active
+                    if (btn.classList.contains('active')) return;
+
+                    // 1. Update Buttons
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    // 2. Animate Indicator
+                    updateIndicator(btn);
+
+                    // 3. Update Content Panes
+                    const targetId = btn.getAttribute('data-target');
+                    
+                    tabPanes.forEach(pane => {
+                        if (pane.id === targetId) {
+                            pane.classList.add('active');
+                        } else {
+                            pane.classList.remove('active');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
